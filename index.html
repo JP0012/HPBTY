@@ -14,13 +14,9 @@
   --muted: #d1c7b8;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  min-height: 100%;
-}
+html { min-height: 100%; }
 
 body {
   margin: 0;
@@ -40,7 +36,184 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Fondo de estrellas */
+/* PANTALLA DEL SOBRE */
+
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #59432c55, transparent 45%),
+    linear-gradient(145deg, #0b0a0f, #211b25 60%, #100e14);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-content {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+}
+
+.envelope-caption {
+  color: var(--gold);
+  font: 11px Arial, sans-serif;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-bottom: 38px;
+  opacity: .85;
+}
+
+.envelope-button {
+  position: relative;
+  display: block;
+  width: min(100%, 330px);
+  height: 220px;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #e7c77b88;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 18px 25px #0009);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #29232c, #100e14);
+  border: 1px solid #b99550;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #28222b, #15121a);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-left,
+.envelope-right,
+.envelope-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.envelope-left {
+  background: linear-gradient(135deg, #332a31, #17131b);
+  clip-path: polygon(0 0, 50% 58%, 0 100%);
+}
+
+.envelope-right {
+  background: linear-gradient(225deg, #302630, #17131b);
+  clip-path: polygon(100% 0, 50% 58%, 100% 100%);
+}
+
+.envelope-bottom {
+  background: linear-gradient(15deg, #18141b, #302630);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(155deg, #403344, #211a27 75%);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+  border-top: 1px solid #e7c77b99;
+}
+
+.envelope-name {
+  position: relative;
+  z-index: 6;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  color: #f0d28e;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 52px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 12px #e7c77b55;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+
+/* Sello dorado */
+
+.wax-seal {
+  position: relative;
+  z-index: 8;
+  width: 66px;
+  height: 66px;
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #3a2814;
+  font: italic 31px Georgia, serif;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0bd, #d5a94f 48%, #8d6227 100%);
+  border: 2px solid #f3d994;
+  box-shadow:
+    0 0 0 3px #a77b3c88,
+    0 4px 12px #0009,
+    inset 0 0 0 2px #fff2c477;
+  transition: transform .7s ease, opacity .5s ease;
+}
+
+.envelope-button:active {
+  transform: scale(.98);
+}
+
+.envelope-button.opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-button.opening .wax-seal {
+  transform: translateX(-50%) scale(1.25);
+  opacity: 0;
+}
+
+.envelope-button.opening .envelope-name {
+  opacity: 0;
+}
+
+.envelope-hint {
+  margin-top: 42px;
+  color: var(--gold);
+  font: 11px Arial, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  50% { opacity: .5; }
+}
+
+/* FONDO Y CONFETI */
+
 .ambient {
   position: fixed;
   inset: 0;
@@ -50,7 +223,6 @@ body {
   background-size: 46px 46px;
 }
 
-/* Confeti ligero */
 .confetti {
   position: fixed;
   inset: 0;
@@ -73,15 +245,12 @@ body {
 }
 
 @keyframes confetti-fall {
-  from {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
-  }
-  to {
-    transform: translate3d(24px, 110vh, 0) rotate(300deg);
-  }
+  from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  to { transform: translate3d(24px, 110vh, 0) rotate(300deg); }
 }
 
-/* Tarjeta principal */
+/* TARJETA */
+
 .card {
   position: relative;
   isolation: isolate;
@@ -95,21 +264,16 @@ body {
   outline-offset: 5px;
   background: linear-gradient(160deg, #241f2af5, #111018f7);
   box-shadow: 0 14px 38px #0007;
-  animation: arrive .65s ease-out both;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s ease, transform 1s ease;
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Encabezado */
 .eyebrow {
   color: var(--gold);
   letter-spacing: .2em;
@@ -125,13 +289,9 @@ body {
 }
 
 @keyframes sparkle {
-  50% {
-    opacity: .65;
-    transform: scale(1.06);
-  }
+  50% { opacity: .65; transform: scale(1.06); }
 }
 
-/* Número 28 */
 h1 {
   margin: 0;
   color: var(--gold);
@@ -143,9 +303,7 @@ h1 {
 }
 
 @keyframes float {
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
+  50% { transform: translate3d(0, -5px, 0); }
 }
 
 h1 span {
@@ -157,7 +315,6 @@ h1 span {
   text-transform: uppercase;
 }
 
-/* Texto de invitación */
 .intro {
   margin: clamp(18px, 5vw, 25px) auto;
   max-width: 400px;
@@ -165,11 +322,8 @@ h1 span {
   font: clamp(14px, 3.8vw, 15px)/1.75 Arial, sans-serif;
 }
 
-.intro strong {
-  color: var(--gold);
-}
+.intro strong { color: var(--gold); }
 
-/* Contador */
 .count-label {
   margin-bottom: 12px;
   color: var(--gold);
@@ -211,7 +365,6 @@ h1 span {
   text-transform: uppercase;
 }
 
-/* Fecha y ubicación */
 .details {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,9 +373,7 @@ h1 span {
   border-top: 1px solid #e7c77b55;
 }
 
-.detail {
-  min-width: 0;
-}
+.detail { min-width: 0; }
 
 .detail-title {
   display: block;
@@ -240,18 +391,14 @@ h1 span {
   overflow-wrap: anywhere;
 }
 
-/* Mensaje final */
 .closing {
   margin: 22px 0 0;
   color: var(--muted);
   font: italic 14px/1.65 Arial, sans-serif;
 }
 
-.closing span {
-  color: var(--gold);
-}
+.closing span { color: var(--gold); }
 
-/* Adornos */
 .corner {
   position: absolute;
   color: var(--gold);
@@ -260,18 +407,33 @@ h1 span {
   animation: sparkle 3.5s ease-in-out infinite;
 }
 
-.c1 {
-  top: 12px;
-  left: 13px;
+.c1 { top: 12px; left: 13px; }
+.c2 { right: 13px; bottom: 12px; animation-delay: 1.5s; }
+
+/* CONTROL DE MÚSICA */
+
+.music-control {
+  position: fixed;
+  z-index: 20;
+  top: max(15px, env(safe-area-inset-top));
+  right: 15px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: var(--gold);
+  background: #17131ddd;
+  border: 1px solid #e7c77b88;
+  border-radius: 30px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .08em;
+  cursor: pointer;
 }
 
-.c2 {
-  right: 13px;
-  bottom: 12px;
-  animation-delay: 1.5s;
-}
+.music-control.visible { display: flex; }
 
-/* Adaptación para teléfonos */
+/* RESPONSIVE */
+
 @media (max-width: 420px) {
   body {
     align-items: flex-start;
@@ -279,18 +441,14 @@ h1 span {
     padding-right: 14px;
   }
 
-  .card {
-    margin: auto 0;
-  }
+  .card { margin: auto 0; }
 
   .details {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .detail-value {
-    font-size: 16px;
-  }
+  .detail-value { font-size: 16px; }
 
   .unit small {
     font-size: 8px;
@@ -299,47 +457,65 @@ h1 span {
 }
 
 @media (max-width: 340px) {
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: .14em;
-  }
-
-  .count-label {
-    letter-spacing: .08em;
-  }
-
-  .number {
-    font-size: 21px;
-  }
-
-  .unit {
-    padding-left: 1px;
-    padding-right: 1px;
-  }
+  .eyebrow { font-size: 9px; letter-spacing: .14em; }
+  .count-label { letter-spacing: .08em; }
+  .number { font-size: 21px; }
+  .unit { padding-left: 1px; padding-right: 1px; }
 }
 
 @media (max-height: 650px) and (min-width: 421px) {
-  body {
-    align-items: flex-start;
-  }
+  body { align-items: flex-start; }
 }
 
-/* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
-
-  .confetti {
-    display: none;
-  }
+  .confetti { display: none; }
+  .envelope-flap { transition-duration: .2s; }
 }
 </style>
 </head>
 
 <body>
+
+<!-- SOBRE DE BIENVENIDA -->
+
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-content">
+
+    <div class="envelope-caption">
+      Una invitación especial para ti
+    </div>
+
+    <button class="envelope-button" id="openEnvelope"
+            aria-label="Abrir invitación de Isa">
+
+      <div class="envelope-back"></div>
+      <div class="envelope-left"></div>
+      <div class="envelope-right"></div>
+      <div class="envelope-bottom"></div>
+
+      <div class="envelope-name">Isa</div>
+
+      <div class="envelope-flap"></div>
+
+      <div class="envelope-front"></div>
+
+      <div class="wax-seal">I</div>
+
+    </button>
+
+    <div class="envelope-hint">
+      ✧ Toca el sobre para abrir ✧
+    </div>
+
+  </div>
+</div>
+
+<!-- INVITACIÓN -->
 
 <div class="ambient" aria-hidden="true"></div>
 
@@ -352,7 +528,18 @@ h1 span {
   <i style="--x:95%;--duration:15s;--delay:-12s;--color:#b99acb"></i>
 </div>
 
-<main class="card">
+<!-- REPRODUCTOR MP3 -->
+
+<audio id="backgroundMusic" preload="auto" loop>
+  <source src="Ma Belle Evangeline - Letra Latino.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicControl">
+  <span id="musicIcon">♫</span>
+  <span id="musicText">Pausar música</span>
+</button>
+
+<main class="card" id="invitationCard">
 
   <span class="corner c1" aria-hidden="true">✧</span>
   <span class="corner c2" aria-hidden="true">✦</span>
@@ -381,31 +568,25 @@ h1 span {
   </div>
 
   <section class="countdown" aria-label="Cuenta regresiva">
-
     <div class="unit">
       <span class="number" id="days">00</span>
       <small>Días</small>
     </div>
-
     <div class="unit">
       <span class="number" id="hours">00</span>
       <small>Horas</small>
     </div>
-
     <div class="unit">
       <span class="number" id="minutes">00</span>
       <small>Minutos</small>
     </div>
-
     <div class="unit">
       <span class="number" id="seconds">00</span>
       <small>Segundos</small>
     </div>
-
   </section>
 
   <section class="details">
-
     <div class="detail">
       <span class="detail-title">¿Cuándo?</span>
       <span class="detail-value">
@@ -419,7 +600,6 @@ h1 span {
         La casa de los abuelitos
       </span>
     </div>
-
   </section>
 
   <p class="closing">
@@ -432,62 +612,110 @@ h1 span {
 <script>
 (() => {
 
-  // Fecha: miércoles 9 de diciembre de 2026.
-  // Hora: 6:00 p. m. de Guatemala (UTC-6).
+/* ABRIR EL SOBRE Y CONTROLAR LA MÚSICA */
 
-  const target = new Date(
-    "2026-12-09T18:00:00-06:00"
-  ).getTime();
+const envelopeScreen = document.getElementById("envelopeScreen");
+const envelopeButton = document.getElementById("openEnvelope");
+const invitationCard = document.getElementById("invitationCard");
+const musicControl = document.getElementById("musicControl");
+const musicText = document.getElementById("musicText");
+const musicIcon = document.getElementById("musicIcon");
+const backgroundMusic = document.getElementById("backgroundMusic");
 
-  const fields = {
-    days: document.getElementById("days"),
-    hours: document.getElementById("hours"),
-    minutes: document.getElementById("minutes"),
-    seconds: document.getElementById("seconds")
-  };
+/* REPRODUCIR ARCHIVO MP3 */
 
-  const label = document.getElementById("countLabel");
+async function startMusic() {
+  try {
+    await backgroundMusic.play();
 
-  const pad = value =>
-    String(value).padStart(2, "0");
+    musicText.textContent = "Pausar música";
+    musicIcon.textContent = "♫";
 
-  function updateCountdown() {
+  } catch (error) {
+    musicText.textContent = "Reproducir música";
+    musicIcon.textContent = "♪";
+  }
+}
 
-    const remaining = Math.max(
-      0,
-      target - Date.now()
-    );
+function stopMusic() {
+  backgroundMusic.pause();
 
-    fields.days.textContent = pad(
-      Math.floor(remaining / 86400000)
-    );
+  musicText.textContent = "Reproducir música";
+  musicIcon.textContent = "♪";
+}
 
-    fields.hours.textContent = pad(
-      Math.floor(remaining % 86400000 / 3600000)
-    );
+envelopeButton.addEventListener("click", () => {
 
-    fields.minutes.textContent = pad(
-      Math.floor(remaining % 3600000 / 60000)
-    );
+  if (envelopeButton.classList.contains("opening")) return;
 
-    fields.seconds.textContent = pad(
-      Math.floor(remaining % 60000 / 1000)
-    );
+  // Inicia la canción al tocar el sobre.
+  startMusic();
 
-    if (remaining === 0) {
-      label.textContent =
-        "¡Llegó el momento de celebrar!";
+  envelopeButton.classList.add("opening");
 
-      clearInterval(timer);
-    }
+  setTimeout(() => {
+    envelopeScreen.classList.add("opened");
+    invitationCard.classList.add("visible");
+    musicControl.classList.add("visible");
+  }, 850);
+
+});
+
+musicControl.addEventListener("click", async () => {
+
+  if (!backgroundMusic.paused) {
+    stopMusic();
+  } else {
+    await startMusic();
   }
 
-  updateCountdown();
+});
 
-  const timer = setInterval(
-    updateCountdown,
-    1000
+/* CUENTA REGRESIVA */
+
+const target = new Date(
+  "2026-12-09T18:00:00-06:00"
+).getTime();
+
+const fields = {
+  days: document.getElementById("days"),
+  hours: document.getElementById("hours"),
+  minutes: document.getElementById("minutes"),
+  seconds: document.getElementById("seconds")
+};
+
+const label = document.getElementById("countLabel");
+
+const pad = value => String(value).padStart(2, "0");
+
+function updateCountdown() {
+  const remaining = Math.max(0, target - Date.now());
+
+  fields.days.textContent = pad(
+    Math.floor(remaining / 86400000)
   );
+
+  fields.hours.textContent = pad(
+    Math.floor(remaining % 86400000 / 3600000)
+  );
+
+  fields.minutes.textContent = pad(
+    Math.floor(remaining % 3600000 / 60000)
+  );
+
+  fields.seconds.textContent = pad(
+    Math.floor(remaining % 60000 / 1000)
+  );
+
+  if (remaining === 0) {
+    label.textContent = "¡Llegó el momento de celebrar!";
+    clearInterval(timer);
+  }
+}
+
+updateCountdown();
+
+const timer = setInterval(updateCountdown, 1000);
 
 })();
 </script>
